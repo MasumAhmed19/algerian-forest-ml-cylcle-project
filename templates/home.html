@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>FWI Prediction Form</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+   <main class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <header class="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
+         <div>
+            <h1 class="text-2xl font-bold sm:text-3xl">FWI Prediction</h1>
+            <p class="mt-1 text-sm text-slate-600 sm:text-base">Enter all required values to predict the forest weather index.</p>
+         </div>
+         <a
+            href="{{ url_for('index') }}"
+            class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+         >
+            Back to Home
+         </a>
+      </header>
+
+      <section class="grid gap-6 lg:grid-cols-3 lg:gap-8">
+         <div class="lg:col-span-2">
+            <form action="{{ url_for('predict_datapoint') }}" method="post" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+               <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                     <label for="temperature" class="mb-1 block text-sm font-medium text-slate-700">Temperature</label>
+                     <input id="temperature" name="Temperature" type="number" step="any" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none ring-emerald-500 transition focus:ring-2">
+                  </div>
+                  <div>
+                     <label for="rh" class="mb-1 block text-sm font-medium text-slate-700">RH</label>
+                     <input id="rh" name="RH" type="number" step="any" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none ring-emerald-500 transition focus:ring-2">
+                  </div>
+                  <div>
+                     <label for="ws" class="mb-1 block text-sm font-medium text-slate-700">Ws</label>
+                     <input id="ws" name="Ws" type="number" step="any" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none ring-emerald-500 transition focus:ring-2">
+                  </div>
+                  <div>
+                     <label for="rain" class="mb-1 block text-sm font-medium text-slate-700">Rain</label>
+                     <input id="rain" name="Rain" type="number" step="any" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none ring-emerald-500 transition focus:ring-2">
+                  </div>
+                  <div>
+                     <label for="ffmc" class="mb-1 block text-sm font-medium text-slate-700">FFMC</label>
+                     <input id="ffmc" name="FFMC" type="number" step="any" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none ring-emerald-500 transition focus:ring-2">
+                  </div>
+                  <div>
+                     <label for="dmc" class="mb-1 block text-sm font-medium text-slate-700">DMC</label>
+                     <input id="dmc" name="DMC" type="number" step="any" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none ring-emerald-500 transition focus:ring-2">
+                  </div>
+                  <div>
+                     <label for="isi" class="mb-1 block text-sm font-medium text-slate-700">ISI</label>
+                     <input id="isi" name="ISI" type="number" step="any" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none ring-emerald-500 transition focus:ring-2">
+                  </div>
+                  <div>
+                     <label for="classes" class="mb-1 block text-sm font-medium text-slate-700">Classes</label>
+                     <input id="classes" name="Classes" type="number" step="any" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none ring-emerald-500 transition focus:ring-2">
+                  </div>
+                  <div class="sm:col-span-2">
+                     <label for="region" class="mb-1 block text-sm font-medium text-slate-700">Region</label>
+                     <input id="region" name="Region" type="number" step="any" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none ring-emerald-500 transition focus:ring-2">
+                  </div>
+               </div>
+
+               <button
+                  type="submit"
+                  class="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 sm:w-auto"
+               >
+                  Predict
+               </button>
+            </form>
+         </div>
+
+         <aside class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <h2 class="text-lg font-semibold text-slate-900">Prediction Result</h2>
+
+            {% if result is defined %}
+            <div class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+               <p class="text-xs font-semibold uppercase tracking-wide text-emerald-700">FWI Value</p>
+               <p class="mt-1 text-3xl font-bold text-emerald-800">{{ '%.4f'|format(result) }}</p>
+            </div>
+            {% else %}
+            <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+               <p class="text-sm text-slate-600">No prediction yet. Submit the form to see the result here.</p>
+            </div>
+            {% endif %}
+         </aside>
+      </section>
+   </main>
+</body>
+</html>
